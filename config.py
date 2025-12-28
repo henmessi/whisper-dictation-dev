@@ -5,8 +5,8 @@ import os
 from pathlib import Path
 
 # Application Settings
-APP_NAME = "Whisper Dictation"
-APP_VERSION = "1.0.0"
+APP_NAME = "Whisper Dictation DEV"
+APP_VERSION = "1.0.0-dev"
 
 # Whisper Model Settings
 WHISPER_MODEL_SIZE = "base"  # Options: tiny, base, small, medium, large, turbo
@@ -23,9 +23,10 @@ AUDIO_FORMAT = "wav"
 BUTTON_SIZE = 60  # pixels
 BUTTON_POSITION_X = "center"  # or number in pixels
 BUTTON_POSITION_Y = 100  # pixels from bottom
-BUTTON_COLOR_IDLE = "#2d2d2d"
+# DEV version uses GREEN button to distinguish from stable (black)
+BUTTON_COLOR_IDLE = "#1a5c1a"  # Dark green for DEV
 BUTTON_COLOR_RECORDING = "#ff4444"
-BUTTON_BORDER_COLOR_IDLE = "#555555"
+BUTTON_BORDER_COLOR_IDLE = "#2d8c2d"  # Green border for DEV
 BUTTON_BORDER_COLOR_RECORDING = "#ff0000"
 
 # Hotkey Settings
@@ -66,8 +67,8 @@ import os
 def get_app_base_dir():
     """Get base directory (works with PyInstaller)"""
     if getattr(sys, 'frozen', False):
-        # Running as compiled executable - use AppData
-        return Path(os.path.expanduser("~")) / "AppData" / "Local" / "WhisperDictation"
+        # Running as compiled executable - use AppData (separate folder for DEV!)
+        return Path(os.path.expanduser("~")) / "AppData" / "Local" / "WhisperDictationDev"
     else:
         # Running as script
         return Path(__file__).parent

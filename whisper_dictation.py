@@ -242,15 +242,16 @@ class MicButton(QWidget):
                 )
 
     def apply_idle_style(self):
+        # DEV version: GREEN button to distinguish from stable (black)
         self.btn.setStyleSheet("""
             QPushButton {
-                background-color: #2d2d2d;
+                background-color: #1a5c1a;
                 color: white;
                 border-radius: 40px;
-                border: 4px solid #555555;
+                border: 4px solid #2d8c2d;
                 outline: none;
             }
-            QPushButton:hover { background-color: #404040; }
+            QPushButton:hover { background-color: #228b22; }
             QPushButton:focus { outline: none; }
         """)
 
